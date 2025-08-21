@@ -1,0 +1,211 @@
+:root{
+  --navy:#0d1c4a;
+  --navy-2:#0f225a;
+  --white:#f7f9ff;
+  --ink:#e9eefc;
+  --glow:#a9b8ff;
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family:'Poppins', 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  color:var(--ink);
+  background: radial-gradient(1200px 800px at 80% -10%, #152967 0%, transparent 60%) no-repeat,
+              linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%);
+  overflow-x:hidden;
+}
+
+/* Marca d’água da arte do Terceirão */
+.watermark{
+  position:fixed;
+  inset:auto 0 0 0;
+  height:min(70vh,700px);
+  background:url("../img/arte-terceirao.png") center/contain no-repeat;
+  opacity:.06;
+  pointer-events:none;
+  filter: drop-shadow(0 0 1px rgba(255,255,255,.1));
+}
+
+/* Moldura animada (cantos) */
+.frame .corner{
+  position:fixed; width:70px; height:70px; border:4px solid var(--ink);
+  z-index:1; opacity:.85; filter:drop-shadow(0 0 6px rgba(169,184,255,.25));
+  animation:float 6s ease-in-out infinite;
+}
+.frame .tl{ top:18px; left:18px; border-right:none; border-bottom:none; }
+.frame .tr{ top:18px; right:18px; border-left:none; border-bottom:none; animation-delay:1s; }
+.frame .bl{ bottom:18px; left:18px; border-right:none; border-top:none; animation-delay:2s; }
+.frame .br{ bottom:18px; right:18px; border-left:none; border-top:none; animation-delay:3s; }
+@keyframes float{
+  0%,100%{ transform:translateY(0); }
+  50%{ transform:translateY(-6px); }
+}
+
+.container{ width:min(1100px, 92%); margin:0 auto; padding:48px 0 72px; }
+.container-narrow{ width:min(760px, 92%); }
+
+.hero{ text-align:center; margin-bottom:28px; }
+.hero-min{ margin-top:20px; }
+.title{
+  font-family:'Poppins', 'Baloo 2', cursive;
+  font-weight:800;
+  letter-spacing:.5px;
+  color:var(--white);
+  text-shadow:0 4px 22px rgba(169,184,255,.25);
+  margin:16px 0 4px;
+  font-size: clamp(28px, 5vw, 54px);
+}
+.subtitle{ opacity:.85; margin:0; font-weight:500; font-family:'Poppins', sans-serif; }
+
+.turma{
+  width:100%;
+  aspect-ratio: 16 / 9;
+  object-fit:cover;
+  border-radius:18px;
+  border:3px solid rgba(255,255,255,.12);
+  box-shadow:0 20px 60px rgba(3,6,18,.55), 0 0 0 10px rgba(255,255,255,.02) inset;
+  transform:translateZ(0);
+  animation:soft-in .8s ease both;
+}
+@keyframes soft-in{
+  from{ opacity:0; transform:translateY(10px); }
+  to{ opacity:1; transform:translateY(0); }
+}
+
+.texto-carinho{
+  margin:26px auto 20px;
+  line-height:1.7;
+  font-size:1.08rem;
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.08);
+  padding:18px 18px;
+  border-radius:14px;
+  backdrop-filter: blur(6px);
+}
+
+.selecionar-prof{ margin:22px 0 8px; }
+.label{ display:block; margin:0 0 8px; font-weight:700; color:var(--white); font-family:'Poppins', sans-serif; }
+.select-wrap{
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.28);
+  border-radius:12px; padding:12px;
+}
+select{
+  width:100%; background:transparent; border:none; 
+  color:var(--white); 
+  font-size:1.05rem;
+  font-weight:600;
+  outline:none; appearance:none;
+}
+select option{
+  background:var(--navy-2);
+  color:var(--white);
+  font-weight:600;
+}
+
+.prof-preview{ display:flex; align-items:center; gap:14px; margin-top:14px; flex-wrap:wrap; }
+.prof-preview img{
+  width:72px; height:72px; object-fit:cover; border-radius:14px;
+  border:2px solid rgba(255,255,255,.25);
+  box-shadow:0 8px 28px rgba(0,0,0,.35);
+}
+.prof-nome{ font-weight:700; color:var(--white); font-size:1.1rem; font-family:'Poppins', sans-serif; }
+.hidden{ display:none; }
+
+.pergunta{
+  text-align:center; padding:26px 14px; margin-top:10px;
+  border-radius:16px; background:rgba(255,255,255,.04);
+  border:1px dashed rgba(255,255,255,.18);
+}
+.pergunta h2{ margin:0 0 16px; color:var(--white); font-size: clamp(22px, 3.4vw, 34px); font-family:'Poppins', sans-serif; }
+
+.botoes{ display:flex; gap:12px; flex-wrap:wrap; justify-content:center; }
+.btn{
+  display:inline-block; padding:12px 18px; border-radius:12px; text-decoration:none;
+  font-weight:800; letter-spacing:.3px; border:2px solid transparent; transition:.2s transform, .2s filter, .2s background;
+  filter: drop-shadow(0 8px 22px rgba(3,6,18,.5));
+  font-family:'Poppins', sans-serif;
+}
+.btn:hover{ transform:translateY(-2px); }
+
+.btn-sim{
+  background:linear-gradient(135deg, #8ea3ff, #c3ceff);
+  color:#0a1333; border-color:rgba(255,255,255,.25);
+}
+.btn-nao{
+  background:transparent; border-color:rgba(255,255,255,.35); color:var(--ink);
+}
+.btn-outline{
+  background:transparent; border-color:rgba(255,255,255,.35); color:var(--ink);
+}
+
+.rodape{ margin-top:36px; text-align:center; opacity:.9; }
+.assinatura{ width:120px; opacity:.6; }
+
+/* Logo do terceirão */
+.logo-terceirao{
+  display:block;
+  width:140px;
+  margin:0 auto 18px;
+  filter: drop-shadow(0 0 6px rgba(0,0,0,.35));
+}
+
+/* “Cartão” nas páginas de resultado */
+.card-homenagem{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:20px; padding:22px; text-align:center;
+  box-shadow:0 30px 80px rgba(3,6,18,.5);
+}
+.foto-glow{
+  width:min(320px, 70%);
+  aspect-ratio: 1/1;
+  object-fit:cover;
+  border-radius:18px;
+  border:3px solid rgba(255,255,255,.6);
+  box-shadow:0 0 0 10px rgba(255,255,255,.05), 0 0 40px 10px rgba(169,184,255,.15);
+  margin-top:6px;
+}
+.card-homenagem .nome{
+  margin:.6rem 0 .3rem;
+  font-family:'Poppins', sans-serif; color:var(--white); font-size: clamp(22px, 3.6vw, 36px);
+}
+.card-homenagem .texto{ line-height:1.8; font-family:'Poppins', sans-serif; }
+
+/* Canvas de confete ocupa a tela toda mas não atrapalha clique */
+#confetti{
+  position:fixed; inset:0; pointer-events:none;
+}
+.center{ text-align:center; margin-top:18px; }
+
+/* Responsividade extra */
+@media (max-width:600px){
+  .title{ font-size: clamp(24px, 7vw, 40px); }
+  .prof-preview{ flex-direction:column; text-align:center; }
+  .prof-preview img{ width:90px; height:90px; }
+  .card-homenagem .nome{ font-size: clamp(20px, 6vw, 32px); }
+  .turma{ aspect-ratio:auto; }
+  .logo-terceirao{ width:110px; margin-bottom:14px; }
+}
+ /* Logo fixa no canto */
+.logo-container {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 100;
+}
+
+.logo {
+  max-width: 90px;
+  height: auto;
+  opacity: 0.95;
+  transition: transform 0.2s ease;
+}
+
+.logo:hover {
+  transform: scale(1.05);
+}
+
+

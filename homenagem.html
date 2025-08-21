@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Você é nosso(a) homenageado(a)! • Terceirão TII</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+  <meta name="theme-color" content="#0d1c4a">
+
+  <style>
+    /* Cartão de convite com fundo brilhante em azul */
+    .convite {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      border-radius: 1rem;
+      background: linear-gradient(135deg, #8ea3ff, #c3ceff);
+      color: #0d1c4a;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+      animation: fadeInUp 0.8s ease forwards, pulseGlow 2.5s infinite;
+    }
+
+    .convite-titulo {
+      font-family: "Baloo 2", cursive;
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+      color: #0d1c4a;
+    }
+
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 10px rgba(169,184,255,0.4); }
+      50% { box-shadow: 0 0 25px rgba(169,184,255,0.9); }
+      100% { box-shadow: 0 0 10px rgba(169,184,255,0.4); }
+    }
+  </style>
+</head>
+<body class="page-homenagem">
+  <div class="frame">
+    <span class="corner tl"></span>
+    <span class="corner tr"></span>
+    <span class="corner bl"></span>
+    <span class="corner br"></span>
+  </div>
+  <div class="watermark"></div>
+
+  <main class="container container-narrow">
+    <header class="hero hero-min">
+      <h1 class="title">Obrigado por aceitar! 💙</h1>
+      <p class="subtitle">você faz parte da nossa história</p>
+    </header>
+
+    <section class="card-homenagem">
+      <img id="fotoHomenageado" class="foto-glow" alt="Foto do(a) homenageado(a)">
+      <h2 class="nome" id="nomeHomenageado">Nome do(a) homenageado(a)</h2>
+      <p class="texto">
+        Cada aula, cada puxão de orelha e cada “boa!” fizeram diferença. Seu
+        cuidado atravessou a sala e ficou com a gente para sempre.
+        Obrigado por caminhar com o Terceirão TII. 💫
+      </p>
+    </section>
+
+    <!-- Bloco de convite com fundo azul brilhante -->
+    <section class="convite">
+      <h2 class="convite-titulo">🎓 Você está convocado para nossa formatura! 🎉</h2>
+      <p><strong>Data:</strong> 20/12</p>
+      <p><strong>Horário:</strong> 19h</p>
+      <p><strong>Local:</strong> Casa da Cultura de Veranópolis</p>
+    </section>
+
+    <div class="botoes center">
+      <a href="index.html" class="btn btn-outline">Voltar ao início</a>
+      <button id="btnFogos" class="btn btn-sim">Comemorar 🎉</button>
+    </div>
+  </main>
+
+  <!-- Canvas para confete -->
+  <canvas id="confetti"></canvas>
+
+  <script src="js/homenagem.js"></script>
+</body>
+</html>
